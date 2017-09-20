@@ -1,8 +1,9 @@
-# How do you run the survey_display_server locally on a linux machine for development and testing?
+# Running in Localhost
 
 ## Index
 - Installing Conda
-- Creating a virtual environment with all the necessary packages.
+- Creating a virtual environment with all the necessary packages
+- Setting up the Postgres database with necessary tables
 - Running survey_display_server locally 
 
 ## Installing Conda
@@ -60,10 +61,51 @@ Type the following command:
 `source activate myenv`
 
 See [here](https://conda.io/docs/user-guide/tasks/manage-environments.html#building-identical-conda-environments) for additional instructions and information on using conda.
-The next step is to run server_display_server.
+The next step is to set up a clone of the Postgres database that will interact with the program.
+
+## Setting up the Postgres database
+
+Install latest version of Postgres DMBS locally on your machine. 
+
+On linux, start the database process with the following command:
+
+`sudo service postgresql start`
+
+Create a standard user with read permissions and a database where the data can be stored.
+
+- `CREATE USER username WITH PASSWORD 'password'` 
+- `CREATE DATABASE dbname`
+
+
+Next, obtain a dump of the data from the database. SSH into the IT-VM, and run the following command:
+```
+pg_dump -U username -v -t building -t building_building_id_seq -t deployed_url -t deployed_url_deployed_url_id_seq -t kiosk_survey -t option -t option_option_id_seq -t project -t project_project_id_seq -t question -t question_question_id_seq -t response -t response_response_id_seq -t survey_info -t survey_info_survey_info_id_seq -t survey_question kiosk > filename
+```
+- `-U username` denotes your database username
+- `-v` denotes the Verbose option so that you can see the dump process
+- `-t tablename` denotes which tables you would like to use
+- `filename` denotes the name of the file where the dump will be placed
+
+Use sftp, Filezilla, etc. to transfer this file from the IT-VM to your local machine. 
+
+Now you need to load the dump into your local database. Run the following command:
+`psql -f filename dbname`
+
+`dbname` denotes the database into which the dump will be loaded (if you don't already have a database where this can be stored, then create one)
+
+When loading the dump into your database, roles and users won't be the same so you will have to assign roles and permissions if you want to mimic the IT-VM database exactly. For the sake of local development, we only need one account that is password protected and has read permissions.
+
+To test that everything is setup, login with your account and query one of the tables.
+
+`psql -U username dbname`
+
+'SELECT * FROM response;'
 
 ## Running survey_display_server on your machine
-**With your conda environment activated**, navigate to the root directory of the project. Ensure that you are on the **master branch** of the project. Run the following command:
+
+
+
+**With your conda environment activated**, navigate to the root directory of the project. Ensure that you are on the **deployment branch** of the project. Run the following command:
 
 `./run.sh`
 
