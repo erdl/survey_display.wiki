@@ -99,11 +99,26 @@ To test that everything is setup, login with your account and query one of the t
 
 `psql -U username dbname`
 
-'SELECT * FROM response;'
+`SELECT * FROM response;`
+
+The above query should be able to return data.
+
+The final step is deploying the survey_display project locally.
 
 ## Running survey_display_server on your machine
 
+First, create a file called `config.toml` in `survey_display/occquse/` with the following contents:
 
+```
+var-path = '../tmp/'
+#alias = 'surveys'
+
+[psql]
+database="dbname"
+password="password"
+host="127.0.0.1"
+user="username"
+```
 
 **With your conda environment activated**, navigate to the root directory of the project. Ensure that you are on the **deployment branch** of the project. Run the following command:
 
