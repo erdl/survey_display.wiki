@@ -110,7 +110,7 @@ The final step is deploying the survey_display project locally.
 First, create a file called `config.toml` in `survey_display/occquse/` with the following contents:
 
 ```
-var-path = '../tmp/'
+var-path = 'put the absolute path to survey_display/occquse/ here in quotes'
 #alias = 'surveys'
 
 [psql]
@@ -120,9 +120,13 @@ host="127.0.0.1"
 user="username"
 ```
 
-**With your conda environment activated**, navigate to the root directory of the project. Ensure that you are on the **deployment branch** of the project. Run the following command:
+**With your conda environment activated**, navigate to the `survey_display/occquse/` directory of the project. Ensure that you are on the **deployment branch** of the project. Run the following commands:
 
-`./run.sh`
+```
+export FLASK_APP=application.py
+export FLASK_DEBUG=1
+flask run
+```
 
 If everything went well, you can expect the following output:
 
@@ -136,4 +140,4 @@ If everything went well, you can expect the following output:
 ```
 In your browser, go to this link to see the page:
 
-`http://127.0.0.1:5000/surveys/test-survey`
+`http://127.0.0.1:5000/test1kiosk`
