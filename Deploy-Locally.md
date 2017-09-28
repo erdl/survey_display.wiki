@@ -1,5 +1,3 @@
-# Running in Localhost
-
 ## Index
 - Installing Conda
 - Creating a virtual environment with all the necessary packages
